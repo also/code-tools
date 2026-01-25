@@ -24,11 +24,15 @@ jobs:
           path: packages/coverage-viz/site
           retention-days: 1
 
+  # Deploy pre-built static files to Cloudflare Pages.
+  # Wrangler is used only as a deployment tool here - no builds or dependencies.
+  # Checkout is needed for wrangler to detect branch name (main vs preview).
   deploy-cloudflare-pages:
     needs: build
     runs-on: ubuntu-latest
 
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: site
@@ -38,8 +42,9 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy site --project-name=cov
+          command: pages deploy site --project-name=cov --no-bundle
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          packageManager: npm
 
   deploy-vercel:
     if: false
