@@ -13,6 +13,7 @@
   },
   "scripts": {
     "build": "tsc -b tsconfig.json",
+    "test": "jest",
     "lint": "eslint . --ext .js,.ts,.tsx,.mjs"
   }
 }
