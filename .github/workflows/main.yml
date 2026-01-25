@@ -44,7 +44,6 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy site --project-name=cov --no-bundle
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-          packageManager: npm
 
   deploy-vercel:
     if: false
