@@ -44,6 +44,8 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy site --project-name=cov --no-bundle
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          # wrangler-action requires a package manager even though it shouldn't need one
+          packageManager: npm
 
   deploy-vercel:
     if: false
